@@ -1,10 +1,15 @@
 :root {
   color-scheme: light;
-  --bg: #dcebdc;
-  --text: #1f2c24;
-  --link: #1a5f41;
-  --link-hover: #0b3d29;
-  --rule: rgba(31, 44, 36, 0.16);
+  --sky: #9dc6d9;
+  --cream: #fcf6d9;
+  --sand: #dab77b;
+  --rust: #c64600;
+  --bg: var(--sand);
+  --text: #202b36;
+  --link: #163148;
+  --link-hover: #10293c;
+  --muted: #24303b;
+  --rule: rgba(32, 43, 54, 0.23);
 }
 
 * {
@@ -19,12 +24,80 @@ html {
 body {
   min-height: 100%;
   margin: 0;
+  isolation: isolate;
   color: var(--text);
-  background: var(--bg);
   font-family: "Lato", Arial, sans-serif;
   font-size: 18px;
   line-height: 1.55;
   text-rendering: optimizeLegibility;
+}
+
+/* Decorative layers stay behind the content and never intercept clicks. */
+body::before,
+body::after,
+.page::before {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+}
+
+body::before {
+  z-index: -3;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 92% 83%, color-mix(in srgb, var(--rust) 32%, transparent), transparent 48%),
+    linear-gradient(125deg, var(--sky) 8%, #b9d2d6 36%, var(--cream) 68%, var(--sand) 100%);
+  background-size: 142% 142%;
+  background-position: 52% 62%;
+  animation: gradient-drift 48s ease-in-out infinite alternate;
+}
+
+body::after,
+.page::before {
+  --dot: radial-gradient(circle closest-side, var(--cream) 95%, transparent 100%);
+  --sm: clamp(38px, 6vw, 78px);
+  --md: clamp(54px, 8vw, 112px);
+  --lg: clamp(70px, 10vw, 145px);
+  inset: -18px;
+  opacity: 0.69;
+}
+
+body::after {
+  z-index: -2;
+  background:
+    var(--dot) 8% 12% / var(--lg) var(--lg) no-repeat,
+    var(--dot) 86% 8% / var(--sm) var(--sm) no-repeat,
+    var(--dot) 74% 55% / var(--md) var(--md) no-repeat,
+    var(--dot) 13% 74% / var(--md) var(--md) no-repeat;
+  animation: dots-drift 38s ease-in-out infinite alternate;
+}
+
+.page::before {
+  z-index: -1;
+  background:
+    var(--dot) 44% 20% / var(--sm) var(--sm) no-repeat,
+    var(--dot) 96% 34% / var(--lg) var(--lg) no-repeat,
+    var(--dot) 7% 49% / var(--sm) var(--sm) no-repeat,
+    var(--dot) 87% 89% / var(--lg) var(--lg) no-repeat;
+  animation: dots-drift 53s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes gradient-drift {
+  from { background-position: 52% 62%; }
+  to { background-position: 83% 75%; }
+}
+
+@keyframes dots-drift {
+  from { transform: translate3d(-14px, 10px, 0); }
+  to { transform: translate3d(17px, -17px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .page::before {
+    animation: none;
+  }
 }
 
 .page {
@@ -73,7 +146,7 @@ li + li {
 .work-date {
   display: inline-block;
   margin-left: 7px;
-  color: rgba(31, 44, 36, 0.62);
+  color: var(--muted);
   font-size: 0.72em;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -84,7 +157,7 @@ li + li {
 .item-label {
   display: inline-block;
   min-width: 68px;
-  color: rgba(31, 44, 36, 0.62);
+  color: var(--muted);
   font-size: 0.72em;
   font-weight: 700;
   letter-spacing: 0.08em;
